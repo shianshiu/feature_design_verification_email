@@ -1,0 +1,4 @@
+/tmp
+*.pyc
+design/v1/.env
+design/v1/verifications.json

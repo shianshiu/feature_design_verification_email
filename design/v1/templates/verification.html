@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GisellAI 帳號驗證</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .success {
+            color: #28a745;
+            animation: none;
+        }
+
+        .error {
+            color: #dc3545;
+            animation: none;
+        }
+
+        .warning {
+            color: #ffc107;
+            animation: none;
+        }
+
+        .message {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .email {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #007bff;
+            word-break: break-all;
+        }
+
+        .button {
+            background: #007bff;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .button.secondary {
+            background: #6c757d;
+        }
+
+        .button.secondary:hover {
+            background: #545b62;
+        }
+
+        .expiry-info {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background-color: #e9ecef;
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #007bff, #28a745);
+            width: 0%;
+            animation: progress 3s ease-in-out forwards;
+        }
+
+        @keyframes progress {
+            to {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+
+            .logo {
+                font-size: 2em;
+            }
+
+            .status-icon {
+                font-size: 3em;
+            }
+
+            .message {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo">GisellAI</div>
+
+        {% if status == 'verified' %}
+        <div class="status-icon success">✅</div>
+        <div class="message">
+            <strong>驗證成功！</strong><br>
+            您的帳號已成功綁定
+        </div>
+        <div class="email">{{ email }}</div>
+        <p style="color: #666; margin: 20px 0;">
+            現在您可以開始使用 GisellAI 的所有功能了。<br>
+            系統已自動為您完成帳號驗證。
+        </p>
+        <a href="#" class="button" onclick="window.close()">關閉視窗</a>
+
+        {% elif status == 'expired' %}
+        <div class="status-icon error">⏰</div>
+        <div class="message">
+            <strong>驗證連結已過期</strong><br>
+            此連結已超過 24 小時有效期
+        </div>
+        <p style="color: #666; margin: 20px 0;">
+            為了您的帳號安全，驗證連結有時效限制。<br>
+            請重新申請驗證郵件。
+        </p>
+        <a href="#" class="button" onclick="window.close()">關閉視窗</a>
+
+        {% elif status == 'already_verified' %}
+        <div class="status-icon warning">ℹ️</div>
+        <div class="message">
+            <strong>已驗證</strong><br>
+            此連結已經驗證過了
+        </div>
+        <div class="email">{{ email }}</div>
+        <p style="color: #666; margin: 20px 0;">
+            您的帳號已經綁定，無需重複驗證。<br>
+            可以安全地關閉此視窗。
+        </p>
+        <a href="#" class="button" onclick="window.close()">關閉視窗</a>
+
+        {% elif status == 'invalid' %}
+        <div class="status-icon error">❌</div>
+        <div class="message">
+            <strong>無效的驗證連結</strong><br>
+            請檢查連結是否正確
+        </div>
+        <p style="color: #666; margin: 20px 0;">
+            如果您是從郵件中點擊的連結，請聯繫客服。<br>
+            可能是連結被截斷或複製不完整。
+        </p>
+        <a href="#" class="button" onclick="window.close()">關閉視窗</a>
+
+        {% else %}
+        <div class="status-icon warning">
+            <div class="loading"></div>
+        </div>
+        <div class="message">
+            <strong>正在處理您的驗證請求...</strong><br>
+            請稍候，系統正在驗證您的帳號
+        </div>
+        <div class="email">{{ email }}</div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        <p style="color: #666; margin: 20px 0;">
+            驗證過程通常只需要幾秒鐘時間。<br>
+            請不要關閉此視窗。
+        </p>
+        {% endif %}
+
+        <div class="expiry-info">
+            <p><strong>需要幫助？</strong></p>
+            <p>如有問題，請聯繫客服：<a href="mailto:support@gisellai.com" style="color: #007bff;">support@gisellai.com</a></p>
+            <p style="font-size: 0.8em; margin-top: 10px;">
+                服務時間：週一至週五 9:00-18:00
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // 如果是 pending 狀態，自動重新載入頁面
+        {% if status == 'pending' %}
+        setTimeout(function () {
+            location.reload();
+        }, 3000);
+        {% endif %}
+
+        // 添加一些互動效果
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('.button');
+            buttons.forEach(button => {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

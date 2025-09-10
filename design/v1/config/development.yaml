@@ -1,0 +1,93 @@
+# 開發環境配置
+app:
+  name: "Email Verification Service"
+  version: "1.0.0"
+  debug: true
+  host: "0.0.0.0"
+  port: 8080
+
+# 郵件服務配置
+email:
+  provider: "brevo"  # brevo, smtp, sendgrid
+  config:
+    # Brevo 配置
+    api_key: "${BREVO_API_KEY}"
+    sender_email: "${SENDER_EMAIL}"
+    sender_name: "GisellAI"
+    
+    # SMTP 配置（當 provider 為 smtp 時使用）
+    smtp_host: "${SMTP_HOST}"
+    smtp_port: 587
+    smtp_username: "${SMTP_USERNAME}"
+    smtp_password: "${SMTP_PASSWORD}"
+    
+    # SendGrid 配置（當 provider 為 sendgrid 時使用）
+    sendgrid_api_key: "${SENDGRID_API_KEY}"
+
+# 回調配置
+callback:
+  base_url: "${CALLBACK_BASE_URL}"
+  timeout: 30
+  retry_attempts: 3
+  retry_delays: [1, 5, 15]  # 秒
+
+# 模板配置
+templates:
+  directory: "./templates"
+  default_template: "verification.html"
+  success_template: "success.html"
+  error_template: "error.html"
+
+# 數據庫配置（生產環境使用）
+database:
+  type: "sqlite"  # sqlite, postgresql, mysql
+  url: "sqlite:///verifications.db"
+  
+  # PostgreSQL 配置
+  postgresql:
+    host: "${DB_HOST}"
+    port: 5432
+    database: "${DB_NAME}"
+    username: "${DB_USER}"
+    password: "${DB_PASSWORD}"
+  
+  # MySQL 配置
+  mysql:
+    host: "${DB_HOST}"
+    port: 3306
+    database: "${DB_NAME}"
+    username: "${DB_USER}"
+    password: "${DB_PASSWORD}"
+
+# 安全配置
+security:
+  token_expiry_hours: 24
+  rate_limit:
+    send_verification: 10  # 每分鐘最多發送次數
+    check_status: 100      # 每分鐘最多查詢次數
+  allowed_ips: []  # IP 白名單，空表示允許所有 IP
+
+# 日誌配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/verification.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# 監控配置
+monitoring:
+  enabled: true
+  metrics_endpoint: "/metrics"
+  health_check_endpoint: "/health"
+  
+# 環境變數
+environment:
+  - BREVO_API_KEY
+  - SENDER_EMAIL
+  - SENDER_NAME
+  - CALLBACK_BASE_URL
+  - DB_HOST
+  - DB_NAME
+  - DB_USER
+  - DB_PASSWORD

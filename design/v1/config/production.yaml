@@ -1,0 +1,140 @@
+# 生產環境配置
+app:
+  name: "Email Verification Service"
+  version: "1.0.0"
+  debug: false
+  host: "0.0.0.0"
+  port: 8080
+
+# 郵件服務配置
+email:
+  provider: "brevo"  # brevo, smtp, sendgrid
+  config:
+    # Brevo 配置
+    api_key: "${BREVO_API_KEY}"
+    sender_email: "${SENDER_EMAIL}"
+    sender_name: "GisellAI"
+    
+    # SMTP 配置（當 provider 為 smtp 時使用）
+    smtp_host: "${SMTP_HOST}"
+    smtp_port: 587
+    smtp_username: "${SMTP_USERNAME}"
+    smtp_password: "${SMTP_PASSWORD}"
+    
+    # SendGrid 配置（當 provider 為 sendgrid 時使用）
+    sendgrid_api_key: "${SENDGRID_API_KEY}"
+
+# 回調配置
+callback:
+  base_url: "${CALLBACK_BASE_URL}"
+  timeout: 30
+  retry_attempts: 3
+  retry_delays: [1, 5, 15]  # 秒
+
+# 模板配置
+templates:
+  directory: "/app/templates"
+  default_template: "verification.html"
+  success_template: "success.html"
+  error_template: "error.html"
+
+# 數據庫配置
+database:
+  type: "postgresql"  # sqlite, postgresql, mysql
+  url: "postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:5432/${DB_NAME}"
+  
+  # PostgreSQL 配置
+  postgresql:
+    host: "${DB_HOST}"
+    port: 5432
+    database: "${DB_NAME}"
+    username: "${DB_USER}"
+    password: "${DB_PASSWORD}"
+    pool_size: 10
+    max_overflow: 20
+    pool_timeout: 30
+    pool_recycle: 3600
+  
+  # MySQL 配置
+  mysql:
+    host: "${DB_HOST}"
+    port: 3306
+    database: "${DB_NAME}"
+    username: "${DB_USER}"
+    password: "${DB_PASSWORD}"
+    pool_size: 10
+    max_overflow: 20
+    pool_timeout: 30
+    pool_recycle: 3600
+
+# 安全配置
+security:
+  token_expiry_hours: 24
+  rate_limit:
+    send_verification: 10  # 每分鐘最多發送次數
+    check_status: 100      # 每分鐘最多查詢次數
+  allowed_ips: 
+    - "10.0.0.0/8"      # 內網 IP
+    - "172.16.0.0/12"   # 內網 IP
+    - "192.168.0.0/16"  # 內網 IP
+  api_key_required: true
+  cors_origins:
+    - "https://yourdomain.com"
+    - "https://api.yourdomain.com"
+
+# 日誌配置
+logging:
+  level: "WARNING"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "/var/log/verification/verification.log"
+  max_size: "100MB"
+  backup_count: 10
+  json_format: true  # 使用 JSON 格式便於日誌分析
+
+# 監控配置
+monitoring:
+  enabled: true
+  metrics_endpoint: "/metrics"
+  health_check_endpoint: "/health"
+  prometheus_enabled: true
+  jaeger_enabled: true
+  jaeger_endpoint: "${JAEGER_ENDPOINT}"
+
+# 緩存配置
+cache:
+  type: "redis"  # redis, memcached
+  redis:
+    host: "${REDIS_HOST}"
+    port: 6379
+    password: "${REDIS_PASSWORD}"
+    db: 0
+    max_connections: 20
+  ttl: 3600  # 緩存過期時間（秒）
+
+# 隊列配置（用於異步處理）
+queue:
+  type: "celery"  # celery, rq
+  broker: "redis://${REDIS_HOST}:6379/1"
+  backend: "redis://${REDIS_HOST}:6379/2"
+  worker_concurrency: 4
+
+# SSL/TLS 配置
+ssl:
+  enabled: true
+  cert_file: "/etc/ssl/certs/verification.crt"
+  key_file: "/etc/ssl/private/verification.key"
+  ca_file: "/etc/ssl/certs/ca.crt"
+
+# 環境變數
+environment:
+  - BREVO_API_KEY
+  - SENDER_EMAIL
+  - SENDER_NAME
+  - CALLBACK_BASE_URL
+  - DB_HOST
+  - DB_NAME
+  - DB_USER
+  - DB_PASSWORD
+  - REDIS_HOST
+  - REDIS_PASSWORD
+  - JAEGER_ENDPOINT
