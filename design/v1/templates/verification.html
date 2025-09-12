@@ -5,7 +5,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GisellAI 帳號驗證</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --bg-tertiary: #f3f4f6;
+            --border-color: #e5e7eb;
+            --border-light: #f3f4f6;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,146 +39,198 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            margin: 0;
-            padding: 0;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 1rem;
+            line-height: 1.6;
         }
 
         .container {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            padding: 40px;
-            max-width: 500px;
-            width: 90%;
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            padding: 3rem 2.5rem;
+            max-width: 480px;
+            width: 100%;
             text-align: center;
-            animation: slideIn 0.5s ease-out;
+            animation: slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--border-light);
         }
 
-        @keyframes slideIn {
+        @keyframes slideInUp {
             from {
                 opacity: 0;
-                transform: translateY(20px);
+                transform: translateY(30px) scale(0.95);
             }
 
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateY(0) scale(1);
             }
         }
 
         .logo {
-            font-size: 2.5em;
-            font-weight: bold;
-            color: #007bff;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            letter-spacing: -0.025em;
+        }
+
+        .status-container {
+            margin-bottom: 2rem;
         }
 
         .status-icon {
-            font-size: 4em;
-            margin-bottom: 20px;
-            animation: pulse 2s infinite;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            position: relative;
+            animation: statusPulse 2s ease-in-out infinite;
         }
 
-        @keyframes pulse {
-            0% {
+        .status-icon.success {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: var(--success-color);
+            animation: none;
+        }
+
+        .status-icon.error {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: var(--error-color);
+            animation: none;
+        }
+
+        .status-icon.warning {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: var(--warning-color);
+            animation: none;
+        }
+
+        .status-icon.loading {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: var(--info-color);
+        }
+
+        @keyframes statusPulse {
+
+            0%,
+            100% {
                 transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
             }
 
             50% {
-                transform: scale(1.1);
-            }
-
-            100% {
-                transform: scale(1);
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(37, 99, 235, 0);
             }
         }
 
-        .success {
-            color: #28a745;
-            animation: none;
+        .status-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
         }
 
-        .error {
-            color: #dc3545;
-            animation: none;
+        .status-message {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
         }
 
-        .warning {
-            color: #ffc107;
-            animation: none;
+        .email-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+            position: relative;
         }
 
-        .message {
-            font-size: 1.2em;
-            margin-bottom: 20px;
-            line-height: 1.6;
-            color: #333;
+        .email-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: block;
         }
 
-        .email {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-            font-family: 'Courier New', monospace;
-            border-left: 4px solid #007bff;
+        .email-address {
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+            font-size: 0.875rem;
+            color: var(--text-primary);
             word-break: break-all;
+            line-height: 1.4;
+        }
+
+        .description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin: 1.5rem 0;
+            line-height: 1.5;
         }
 
         .button {
-            background: #007bff;
+            background: var(--primary-color);
             color: white;
-            padding: 15px 30px;
+            padding: 0.875rem 2rem;
             border: none;
-            border-radius: 8px;
-            font-size: 1em;
-            font-weight: bold;
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            font-weight: 500;
             cursor: pointer;
             text-decoration: none;
-            display: inline-block;
-            margin: 15px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0.5rem;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-sm);
+            min-width: 120px;
         }
 
         .button:hover {
-            background: #0056b3;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .button:active {
+            transform: translateY(0);
+            box-shadow: var(--shadow-sm);
         }
 
         .button.secondary {
-            background: #6c757d;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
         }
 
         .button.secondary:hover {
-            background: #545b62;
+            background: var(--border-color);
+            color: var(--text-primary);
         }
 
-        .expiry-info {
-            font-size: 0.9em;
-            color: #6c757d;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #dee2e6;
-        }
-
-        .loading {
-            display: inline-block;
+        .loading-spinner {
             width: 20px;
             height: 20px;
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #007bff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
             border-radius: 50%;
             animation: spin 1s linear infinite;
-            margin-right: 10px;
+            margin-right: 0.5rem;
         }
 
         @keyframes spin {
@@ -165,44 +243,126 @@
             }
         }
 
+        .progress-container {
+            margin: 1.5rem 0;
+        }
+
         .progress-bar {
             width: 100%;
-            height: 4px;
-            background-color: #e9ecef;
-            border-radius: 2px;
+            height: 6px;
+            background: var(--bg-tertiary);
+            border-radius: 3px;
             overflow: hidden;
-            margin: 20px 0;
+            position: relative;
         }
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #007bff, #28a745);
+            background: linear-gradient(90deg, var(--primary-color), var(--success-color));
             width: 0%;
-            animation: progress 3s ease-in-out forwards;
+            border-radius: 3px;
+            animation: progressFill 3s ease-in-out forwards;
+            position: relative;
         }
 
-        @keyframes progress {
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes progressFill {
             to {
                 width: 100%;
             }
         }
 
-        @media (max-width: 600px) {
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .help-section {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .help-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .help-content {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .help-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .help-link:hover {
+            text-decoration: underline;
+        }
+
+        .help-hours {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 640px) {
             .container {
-                margin: 20px;
-                padding: 30px 20px;
+                padding: 2rem 1.5rem;
+                margin: 1rem;
             }
 
             .logo {
-                font-size: 2em;
+                font-size: 1.75rem;
+                margin-bottom: 1.5rem;
             }
 
             .status-icon {
-                font-size: 3em;
+                width: 64px;
+                height: 64px;
+                font-size: 2rem;
             }
 
-            .message {
-                font-size: 1.1em;
+            .status-title {
+                font-size: 1.25rem;
+            }
+
+            .button {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.8125rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            .status-icon {
+                width: 56px;
+                height: 56px;
+                font-size: 1.75rem;
             }
         }
     </style>
@@ -212,103 +372,212 @@
     <div class="container">
         <div class="logo">GisellAI</div>
 
-        {% if status == 'verified' %}
-        <div class="status-icon success">✅</div>
-        <div class="message">
-            <strong>驗證成功！</strong><br>
-            您的帳號已成功綁定
-        </div>
-        <div class="email">{{ email }}</div>
-        <p style="color: #666; margin: 20px 0;">
-            現在您可以開始使用 GisellAI 的所有功能了。<br>
-            系統已自動為您完成帳號驗證。
-        </p>
-        <a href="#" class="button" onclick="window.close()">關閉視窗</a>
+        <div class="status-container">
+            {% if status == 'verified' %}
+            <div class="status-icon success">✓</div>
+            <h1 class="status-title">驗證成功</h1>
+            <p class="status-message">您的帳號已成功綁定並完成驗證</p>
 
-        {% elif status == 'expired' %}
-        <div class="status-icon error">⏰</div>
-        <div class="message">
-            <strong>驗證連結已過期</strong><br>
-            此連結已超過 24 小時有效期
-        </div>
-        <p style="color: #666; margin: 20px 0;">
-            為了您的帳號安全，驗證連結有時效限制。<br>
-            請重新申請驗證郵件。
-        </p>
-        <a href="#" class="button" onclick="window.close()">關閉視窗</a>
+            <div class="email-container">
+                <span class="email-label">已驗證的電子郵件</span>
+                <div class="email-address">{{ email }}</div>
+            </div>
 
-        {% elif status == 'already_verified' %}
-        <div class="status-icon warning">ℹ️</div>
-        <div class="message">
-            <strong>已驗證</strong><br>
-            此連結已經驗證過了
-        </div>
-        <div class="email">{{ email }}</div>
-        <p style="color: #666; margin: 20px 0;">
-            您的帳號已經綁定，無需重複驗證。<br>
-            可以安全地關閉此視窗。
-        </p>
-        <a href="#" class="button" onclick="window.close()">關閉視窗</a>
-
-        {% elif status == 'invalid' %}
-        <div class="status-icon error">❌</div>
-        <div class="message">
-            <strong>無效的驗證連結</strong><br>
-            請檢查連結是否正確
-        </div>
-        <p style="color: #666; margin: 20px 0;">
-            如果您是從郵件中點擊的連結，請聯繫客服。<br>
-            可能是連結被截斷或複製不完整。
-        </p>
-        <a href="#" class="button" onclick="window.close()">關閉視窗</a>
-
-        {% else %}
-        <div class="status-icon warning">
-            <div class="loading"></div>
-        </div>
-        <div class="message">
-            <strong>正在處理您的驗證請求...</strong><br>
-            請稍候，系統正在驗證您的帳號
-        </div>
-        <div class="email">{{ email }}</div>
-        <div class="progress-bar">
-            <div class="progress-fill"></div>
-        </div>
-        <p style="color: #666; margin: 20px 0;">
-            驗證過程通常只需要幾秒鐘時間。<br>
-            請不要關閉此視窗。
-        </p>
-        {% endif %}
-
-        <div class="expiry-info">
-            <p><strong>需要幫助？</strong></p>
-            <p>如有問題，請聯繫客服：<a href="mailto:support@gisellai.com" style="color: #007bff;">support@gisellai.com</a></p>
-            <p style="font-size: 0.8em; margin-top: 10px;">
-                服務時間：週一至週五 9:00-18:00
+            <p class="description">
+                現在您可以開始使用 GisellAI 的所有功能了。<br>
+                系統已自動為您完成帳號驗證。
             </p>
+            <a href="#" class="button" onclick="window.close()">關閉視窗</a>
+
+            {% elif status == 'expired' %}
+            <div class="status-icon error">⏰</div>
+            <h1 class="status-title">驗證連結已過期</h1>
+            <p class="status-message">此連結已超過 24 小時有效期</p>
+
+            <p class="description">
+                為了您的帳號安全，驗證連結有時效限制。<br>
+                請重新申請驗證郵件。
+            </p>
+            <a href="#" class="button" onclick="window.close()">關閉視窗</a>
+
+            {% elif status == 'already_verified' %}
+            <div class="status-icon warning">ℹ</div>
+            <h1 class="status-title">已驗證</h1>
+            <p class="status-message">此連結已經驗證過了</p>
+
+            <div class="email-container">
+                <span class="email-label">已驗證的電子郵件</span>
+                <div class="email-address">{{ email }}</div>
+            </div>
+
+            <p class="description">
+                您的帳號已經綁定，無需重複驗證。<br>
+                可以安全地關閉此視窗。
+            </p>
+            <a href="#" class="button" onclick="window.close()">關閉視窗</a>
+
+            {% elif status == 'invalid' %}
+            <div class="status-icon error">✕</div>
+            <h1 class="status-title">無效的驗證連結</h1>
+            <p class="status-message">請檢查連結是否正確</p>
+
+            <p class="description">
+                如果您是從郵件中點擊的連結，請聯繫客服。<br>
+                可能是連結被截斷或複製不完整。
+            </p>
+            <a href="#" class="button" onclick="window.close()">關閉視窗</a>
+
+            {% else %}
+            <div class="status-icon loading">
+                <div class="loading-spinner"></div>
+            </div>
+            <h1 class="status-title">正在處理您的驗證請求</h1>
+            <p class="status-message">請稍候，系統正在驗證您的帳號</p>
+
+            <div class="email-container">
+                <span class="email-label">正在驗證的電子郵件</span>
+                <div class="email-address">{{ email }}</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <p class="description">
+                驗證過程通常只需要幾秒鐘時間。<br>
+                請不要關閉此視窗。
+            </p>
+            {% endif %}
+        </div>
+
+        <div class="help-section">
+            <h3 class="help-title">需要幫助？</h3>
+            <p class="help-content">
+                如有問題，請聯繫客服：<a href="mailto:support@gisellai.com" class="help-link">support@gisellai.com</a>
+            </p>
+            <p class="help-hours">服務時間：週一至週五 9:00-18:00</p>
         </div>
     </div>
 
+    {% if status == 'pending' %}
     <script>
-        // 如果是 pending 狀態，自動重新載入頁面
-        {% if status == 'pending' %}
+        // 自動重新載入頁面
         setTimeout(function () {
             location.reload();
         }, 3000);
-        {% endif %}
+    </script>
+    {% endif %}
 
-        // 添加一些互動效果
+    <script>
+        // 頁面載入完成後的初始化
         document.addEventListener('DOMContentLoaded', function () {
+            // 按鈕互動效果
             const buttons = document.querySelectorAll('.button');
             buttons.forEach(button => {
                 button.addEventListener('click', function (e) {
                     e.preventDefault();
+
+                    // 添加點擊動畫
                     this.style.transform = 'scale(0.95)';
+                    this.style.transition = 'transform 0.1s ease';
+
                     setTimeout(() => {
                         this.style.transform = '';
-                    }, 150);
+                    }, 100);
+                });
+
+                // 添加 hover 效果
+                button.addEventListener('mouseenter', function () {
+                    this.style.transform = 'translateY(-1px)';
+                });
+
+                button.addEventListener('mouseleave', function () {
+                    this.style.transform = '';
                 });
             });
+
+            // 為狀態圖標添加進入動畫
+            const statusIcon = document.querySelector('.status-icon');
+            if (statusIcon) {
+                statusIcon.style.opacity = '0';
+                statusIcon.style.transform = 'scale(0.8)';
+
+                setTimeout(() => {
+                    statusIcon.style.transition = 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                    statusIcon.style.opacity = '1';
+                    statusIcon.style.transform = 'scale(1)';
+                }, 200);
+            }
+
+            // 為標題添加進入動畫
+            const statusTitle = document.querySelector('.status-title');
+            if (statusTitle) {
+                statusTitle.style.opacity = '0';
+                statusTitle.style.transform = 'translateY(10px)';
+
+                setTimeout(() => {
+                    statusTitle.style.transition = 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+                    statusTitle.style.opacity = '1';
+                    statusTitle.style.transform = 'translateY(0)';
+                }, 400);
+            }
+
+            // 為描述文字添加進入動畫
+            const statusMessage = document.querySelector('.status-message');
+            if (statusMessage) {
+                statusMessage.style.opacity = '0';
+                statusMessage.style.transform = 'translateY(10px)';
+
+                setTimeout(() => {
+                    statusMessage.style.transition = 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+                    statusMessage.style.opacity = '1';
+                    statusMessage.style.transform = 'translateY(0)';
+                }, 600);
+            }
+
+            // 為電子郵件容器添加進入動畫
+            const emailContainer = document.querySelector('.email-container');
+            if (emailContainer) {
+                emailContainer.style.opacity = '0';
+                emailContainer.style.transform = 'translateY(10px)';
+
+                setTimeout(() => {
+                    emailContainer.style.transition = 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+                    emailContainer.style.opacity = '1';
+                    emailContainer.style.transform = 'translateY(0)';
+                }, 800);
+            }
+
+            // 為按鈕添加進入動畫
+            const button = document.querySelector('.button');
+            if (button) {
+                button.style.opacity = '0';
+                button.style.transform = 'translateY(10px)';
+
+                setTimeout(() => {
+                    button.style.transition = 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+                    button.style.opacity = '1';
+                    button.style.transform = 'translateY(0)';
+                }, 1000);
+            }
+        });
+
+        // 添加鍵盤支援
+        document.addEventListener('keydown', function (e) {
+            // ESC 鍵關閉視窗
+            if (e.key === 'Escape') {
+                window.close();
+            }
+
+            // Enter 鍵觸發按鈕點擊
+            if (e.key === 'Enter') {
+                const button = document.querySelector('.button');
+                if (button) {
+                    button.click();
+                }
+            }
         });
     </script>
 </body>

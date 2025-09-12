@@ -1,13 +1,7 @@
 """
 Author: Shawn
 Date: 2025-09-11 00:12:02
-LastEditTime: 2025-09-11 00:12:49
-"""
-
-"""
-Brevo 郵件服務提供商
-Author: Shawn
-Date: 2025-01-27
+LastEditTime: 2025-09-11 01:30:29
 """
 
 import requests

@@ -42,6 +42,9 @@ EMAIL_CONFIG = {
 CALLBACK_BASE_URL = os.getenv("CALLBACK_BASE_URL")
 CALLBACK_TIMEOUT = int(os.getenv("CALLBACK_TIMEOUT", 30))
 
+# 基礎 URL 配置
+BASE_URL = os.getenv("BASE_URL")  # 用於生成驗證連結的基礎 URL
+
 # 模板配置
 TEMPLATE_DIR = os.getenv("TEMPLATE_DIR", "./templates")
 DEFAULT_TEMPLATE = os.getenv("DEFAULT_TEMPLATE", "verification.html")
@@ -126,7 +129,16 @@ class VerificationService:
             self._save_tokens()
 
             # 生成驗證連結
-            verification_url = f"{request.host_url}verify/{token}"
+            if BASE_URL:
+                # 使用環境變數中配置的基礎 URL
+                base_url = BASE_URL.rstrip("/") + "/"
+            else:
+                # 自動檢測基礎 URL
+                base_url = request.host_url
+                if "0.0.0.0" in base_url:
+                    base_url = base_url.replace("0.0.0.0", "localhost")
+
+            verification_url = f"{base_url}verify/{token}"
 
             # 創建郵件內容
             subject = "驗證您的帳號"
